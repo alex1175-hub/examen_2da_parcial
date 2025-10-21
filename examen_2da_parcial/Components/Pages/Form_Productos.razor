@@ -1,0 +1,228 @@
+﻿@page "/form_Productos"
+@using examen_2da_parcial.Components.Cs
+@using System.ComponentModel.DataAnnotations
+
+<h3>Formulario de Productos</h3>
+
+<EditForm Model="_producto" FormName="frmProducto" OnValidSubmit="Guardar">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+    @if (_inventarioRepetido)
+    {
+        <div class="alert alert-danger">El número de inventario ya existe</div>
+    }
+    <div class="mb-3">
+        <label for="Inventario" class="form-label">Inventario</label>
+        <InputNumber id="Inventario" class="form-control" @bind-Value="_producto.Iventario"></InputNumber>
+        <ValidationMessage For="@(() => _producto.Iventario)" />
+    </div>
+
+    <div class="mb-3">
+        <label for="Nombre" class="form-label">Nombre del Producto</label>
+        <InputText id="Nombre" class="form-control" @bind-Value="_producto.Nombre"></InputText>
+        <ValidationMessage For="@(() => _producto.Nombre)" />
+    </div>
+
+    <div class="mb-3">
+        <label for="Departamento" class="form-label">Departamento:  </label>
+        <InputRadioGroup @bind-Value=_producto.Departamento>
+            <InputRadio Value="@("Frutas")" class="form-check-inline" id="Frutas"></InputRadio>
+            <label for="Frutas" class="form-label">Frutas</label>
+            <InputRadio Value="@("Verduras")" class="form-check-inline" id="Verduras"></InputRadio>
+            <label for="Verduras" class="form-label">Verduras</label>
+            <InputRadio Value="@("lacteos")" class="form-check-inline" id="lacteos"></InputRadio>
+            <label for="lacteos" class="form-label">lacteos</label>
+        </InputRadioGroup>
+        <ValidationMessage For="@(() => _producto.Departamento)" />
+    </div>
+
+    <div class="mb-3">
+        <div class="col">
+            <button type="submit" class="btn btn-primary" disabled="@(_inventarioRepetido && !_editando)">@(_editando ? "Actualizar" : "Guardar")</button>
+
+            @if (_editando)
+            {
+                <button type="button" class="btn btn-danger" @onclick="CancelarEdicion">Cancelar</button>
+            }
+
+            @if (_mostrarBoton)
+            {
+                <br />
+                <button type="button" class="btn btn-secondary" @onclick="MostrarTabla">Existencias</button>
+            }
+        </div>
+    </div>
+</EditForm>
+
+@if (_mostrarTabla)
+{
+    <table class="table table-striped mt-3">
+        <thead class="table-dark">
+            <tr>
+                <th>Inventario</th>
+                <th>Nombre</th>
+                <th>Departamento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Productos producto in _productos)
+            {
+                <tr>
+                    <td>@producto.Iventario</td>
+                    <td>@producto.Nombre</td>
+                    <td>@producto.Departamento</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-danger" @onclick="() => EliminarProducto(producto)" title="Eliminar producto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+                                <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5" />
+                            </svg>
+                        </button>
+
+                        <button class="btn btn-sm btn-outline-primary me-2" @onclick="() => EditarProducto(producto)" title="Editar producto">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+                                <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z" />
+                                <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z" />
+                            </svg>
+                        </button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    //alexander 3_B
+    private Productos _producto = new Productos();
+    private List<Productos> _productos = new List<Productos>();
+    private bool _mostrarTabla = false;
+    private bool _mostrarBoton = false;
+    private bool _editando = false;
+    private bool _inventarioRepetido = false;
+    private Productos? _productoEditando = null;
+
+    protected override void OnInitialized()
+    {
+        if (_producto.Iventario.HasValue)
+        {
+            VerificarInventarioRepetido();
+        }
+    }
+
+    private void VerificarInventarioRepetido()
+    {
+        if (!_producto.Iventario.HasValue)
+        {
+            _inventarioRepetido = false;
+            return;
+        }
+
+        if (_editando && _productoEditando != null)
+        {
+            _inventarioRepetido = _productos.Any(p =>
+                p.Iventario == _producto.Iventario &&
+                p != _productoEditando);
+        }
+        else
+        {
+            _inventarioRepetido = _productos.Any(p => p.Iventario == _producto.Iventario);
+        }
+
+        StateHasChanged();
+    }
+
+    private void Guardar()
+    {
+        VerificarInventarioRepetido();
+
+        if (_inventarioRepetido && !_editando)
+        {
+            return;
+        }
+
+        if (_editando && _productoEditando != null)
+        {
+            var indice = _productos.IndexOf(_productoEditando);
+            if (indice != -1)
+            {
+                _productos[indice] = _producto;
+            }
+            CancelarEdicion();
+        }
+        else
+        {
+            _productos.Add(_producto);
+            if (_mostrarBoton == false)
+            {
+                _mostrarBoton = true;
+            }
+        }
+
+        LimpiarFormulario();
+        StateHasChanged();
+        MostrarTabla();
+    }
+
+    private void EliminarProducto(Productos productoEliminar)
+    {
+        _productos.Remove(productoEliminar);
+        _inventarioRepetido = false;
+        StateHasChanged();
+    }
+
+    private void EditarProducto(Productos productoEditar)
+    {
+        _editando = true;
+        _productoEditando = productoEditar;
+
+        _producto = new Productos
+        {
+            Iventario = productoEditar.Iventario,
+            Nombre = productoEditar.Nombre,
+            Departamento = productoEditar.Departamento
+        };
+
+        VerificarInventarioRepetido();
+        StateHasChanged();
+    }
+
+    private void CancelarEdicion()
+    {
+        _editando = false;
+        _productoEditando = null;
+        _inventarioRepetido = false;
+        LimpiarFormulario();
+        StateHasChanged();
+    }
+
+    private void LimpiarFormulario()
+    {
+        _producto = new Productos();
+        _inventarioRepetido = false;
+        StateHasChanged();
+    }
+
+    private void MostrarTabla()
+    {
+        if (_mostrarTabla == false)
+        {
+            _mostrarTabla = !_mostrarTabla;
+            StateHasChanged();
+        }
+    }
+
+    private void CambioInventario(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int valor))
+        {
+            _producto.Iventario = valor;
+        }
+        else
+        {
+            _producto.Iventario = null;
+        }
+        VerificarInventarioRepetido();
+    }
+}
+

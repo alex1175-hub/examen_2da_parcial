@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "examen_2da_parcial", "examen_2da_parcial\examen_2da_parcial.csproj", "{0BC20F0A-7313-44E8-B2FC-A8DAA457B972}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0BC20F0A-7313-44E8-B2FC-A8DAA457B972}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0BC20F0A-7313-44E8-B2FC-A8DAA457B972}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0BC20F0A-7313-44E8-B2FC-A8DAA457B972}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0BC20F0A-7313-44E8-B2FC-A8DAA457B972}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E5FFD5B4-22BC-4A6D-A512-AD2384870D08}
+	EndGlobalSection
+EndGlobal
